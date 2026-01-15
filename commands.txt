@@ -1,0 +1,14 @@
+# Port scanning
+nmap -p 80,443 51.158.147.132
+
+# HTTP default virtual host
+curl -vk http://51.158.147.132/
+
+# HTTPS default virtual host with Host header
+curl -vk https://51.158.147.132/ -H "Host: randomdomain.local"
+
+# TLS certificate inspection with SNI
+openssl s_client -connect 51.158.147.132:443 -servername hackycorp.com -showcerts
+
+# TLS cipher enumeration (optional)
+nmap --script ssl-enum-ciphers -p 443 51.158.147.132
